@@ -1,0 +1,326 @@
+{
+  "name": "zovo-snowflake-databricks-viewer",
+  "displayName": "Snowflake & Databricks Viewer",
+  "description": "Inspect databricks.yml, snowflake.yml, connections.toml and bundle.yml offline in VS Code: targets, jobs, roles and credential leak audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/snowflake-databricks-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/snowflake-databricks-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/snowflake-databricks-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "snowflake",
+    "databricks",
+    "data-cloud",
+    "bundle",
+    "toml",
+    "security",
+    "devops",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-snowdbxview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-snowdbxview.viewer",
+        "displayName": "Snowflake & Databricks Viewer",
+        "selector": [
+          {
+            "filenamePattern": "databricks.yml"
+          },
+          {
+            "filenamePattern": "databricks.yaml"
+          },
+          {
+            "filenamePattern": "snowflake.yml"
+          },
+          {
+            "filenamePattern": "snowflake.yaml"
+          },
+          {
+            "filenamePattern": "connections.toml"
+          },
+          {
+            "filenamePattern": "bundle.yml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSnowdbxview.openWith",
+        "title": "Open in Snowflake & Databricks Viewer",
+        "category": "Snowflake & Databricks Viewer",
+        "icon": "$(database)"
+      },
+      {
+        "command": "zovoSnowdbxview.openSample",
+        "title": "Open the Sample Databricks Bundle File",
+        "category": "Snowflake & Databricks Viewer"
+      },
+      {
+        "command": "zovoSnowdbxview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Snowflake & Databricks Viewer"
+      },
+      {
+        "command": "zovoSnowdbxview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Snowflake & Databricks Viewer"
+      },
+      {
+        "command": "zovoSnowdbxview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Snowflake & Databricks Viewer"
+      },
+      {
+        "command": "zovoSnowdbxview.auditDataCloudConfig",
+        "title": "Audit Data Cloud security (Pro, 1 free try)",
+        "category": "Snowflake & Databricks Viewer"
+      },
+      {
+        "command": "zovoSnowdbxview.diffDataCloudConfigs",
+        "title": "Compare two Data Cloud configs (Pro, 1 free try)",
+        "category": "Snowflake & Databricks Viewer"
+      },
+      {
+        "command": "zovoSnowdbxview.exportDataCloudInventory",
+        "title": "Export Data Cloud inventory (Pro, 1 free try)",
+        "category": "Snowflake & Databricks Viewer"
+      },
+      {
+        "command": "zovoSnowdbxview.zovoPro.auditDataCloudConfig",
+        "title": "Zovo Pro: Audit Data Cloud security"
+      },
+      {
+        "command": "zovoSnowdbxview.zovoPro.diffDataCloudConfigs",
+        "title": "Zovo Pro: Compare two Data Cloud configs"
+      },
+      {
+        "command": "zovoSnowdbxview.zovoPro.exportDataCloudInventory",
+        "title": "Zovo Pro: Export Data Cloud inventory"
+      },
+      {
+        "command": "zovoSnowdbxview.zovoTitle.auditDataCloudConfig",
+        "title": "Zovo Pro: Audit Data Cloud security"
+      },
+      {
+        "command": "zovoSnowdbxview.zovoTitle.diffDataCloudConfigs",
+        "title": "Zovo Pro: Compare two Data Cloud configs"
+      },
+      {
+        "command": "zovoSnowdbxview.zovoTitle.exportDataCloudInventory",
+        "title": "Zovo Pro: Export Data Cloud inventory"
+      },
+      {
+        "command": "zovoSnowdbxview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSnowdbxview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSnowdbxview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSnowdbxview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSnowdbxview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSnowdbxview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSnowdbxview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSnowdbxview.zovoTitle.auditDataCloudConfig",
+          "when": "activeCustomEditorId == 'zovo-snowdbxview.viewer' && config.zovoSnowdbxview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoTitle.diffDataCloudConfigs",
+          "when": "activeCustomEditorId == 'zovo-snowdbxview.viewer' && config.zovoSnowdbxview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoTitle.exportDataCloudInventory",
+          "when": "activeCustomEditorId == 'zovo-snowdbxview.viewer' && config.zovoSnowdbxview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSnowdbxview.openWith",
+          "when": "resourceFilename =~ /^(databricks\\.ya?ml|snowflake\\.ya?ml|connections\\.toml|bundle\\.yml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoPro.auditDataCloudConfig",
+          "when": "resourceFilename =~ /^(databricks\\.ya?ml|snowflake\\.ya?ml|connections\\.toml|bundle\\.yml)$/i && !explorerResourceIsFolder && config.zovoSnowdbxview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoPro.diffDataCloudConfigs",
+          "when": "resourceFilename =~ /^(databricks\\.ya?ml|snowflake\\.ya?ml|connections\\.toml|bundle\\.yml)$/i && !explorerResourceIsFolder && config.zovoSnowdbxview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoPro.exportDataCloudInventory",
+          "when": "resourceFilename =~ /^(databricks\\.ya?ml|snowflake\\.ya?ml|connections\\.toml|bundle\\.yml)$/i && !explorerResourceIsFolder && config.zovoSnowdbxview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSnowdbxview.auditDataCloudConfig",
+          "when": "config.zovoSnowdbxview.showProTools"
+        },
+        {
+          "command": "zovoSnowdbxview.diffDataCloudConfigs",
+          "when": "config.zovoSnowdbxview.showProTools"
+        },
+        {
+          "command": "zovoSnowdbxview.exportDataCloudInventory",
+          "when": "config.zovoSnowdbxview.showProTools"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoPro.auditDataCloudConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoPro.diffDataCloudConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoPro.exportDataCloudInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoTitle.auditDataCloudConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoTitle.diffDataCloudConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSnowdbxview.zovoTitle.exportDataCloudInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Snowflake & Databricks Viewer",
+      "properties": {
+        "zovoSnowdbxview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Snowflake and Databricks config files up to this size open in Snowflake & Databricks Viewer."
+        },
+        "zovoSnowdbxview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed targets, jobs, connection profiles and security checks shown on one page."
+        },
+        "zovoSnowdbxview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSnowdbxview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Snowflake or Databricks config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSnowdbxview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.snowdbxview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSnowdbxview.start",
+        "title": "Get started with Snowflake & Databricks Viewer",
+        "description": "Inspect databricks.yml, snowflake.yml, connections.toml and bundle.yml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Snowflake or Databricks config file",
+            "description": "Click any databricks.yml, snowflake.yml, connections.toml or bundle.yml file in the Explorer, or run Open in Snowflake & Databricks Viewer.\n[Open the sample Databricks bundle file](command:zovoSnowdbxview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A databricks.yml file open in the viewer showing bundle targets, jobs and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoSnowdbxview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

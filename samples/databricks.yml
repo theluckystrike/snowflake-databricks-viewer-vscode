@@ -1,0 +1,26 @@
+bundle:
+  name: revenue_etl_bundle
+
+variables:
+  catalog:
+    default: analytics_prod
+
+resources:
+  jobs:
+    daily_ingest:
+      name: daily_ingest_job
+      spark_version: 14.3.x-scala2.12
+    ml_scoring:
+      name: ml_scoring_job
+      spark_version: latest
+
+targets:
+  dev:
+    mode: development
+    workspace:
+      host: https://adb-1234567890.azuredatabricks.net
+  prod:
+    mode: development
+    workspace:
+      host: http://dbc-prod.cloud.databricks.com
+      token: sample-plaintext-token-value

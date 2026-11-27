@@ -1,0 +1,13 @@
+[default]
+account = "xy12345.us-east-1"
+user = "analytics_svc"
+role = "ACCOUNTADMIN"
+warehouse = "COMPUTE_WH"
+authenticator = "externalbrowser"
+
+[prod_etl]
+account = "xy12345.us-east-1"
+user = "etl_bot"
+role = "ETL_WRITER"
+warehouse = "ETL_WH"
+password = "SuperSecretProdPassword123!"
